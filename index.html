@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice </title>
+    <link rel="stylesheet" href="style.css">
+    
+   
+</head>
+<body>
+    <div class="conteneur-calculatrice">
+        <div class="en-tete">
+            <h1 class="titre-calculatrice">Calculatrice</h1>
+            <p class="sous-titre">Moderne & Minimaliste</p>
+        </div>
+        
+        <div class="zone-affichage">
+            <div class="historique-operation" id="historique"></div>
+            <div class="ecran-principal" id="affichage">0</div>
+        </div>
+        
+        <div class="grille-boutons">
+            <!-- Ligne 1: Contrôles -->
+            <button class="bouton bouton-effacer-tout" onclick="effacerTout()" title="Tout effacer">AC</button>
+            <button class="bouton bouton-effacer" onclick="effacer()" title="Effacer">⌫</button>
+            <button class="bouton bouton-operation" onclick="ajouterOperateur('/')" title="Division">÷</button>
+            <button class="bouton bouton-operation" onclick="ajouterOperateur('*')" title="Multiplication">×</button>
+            
+            <!-- Ligne 2: 7, 8, 9, - -->
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('7')">7</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('8')">8</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('9')">9</button>
+            <button class="bouton bouton-operation" onclick="ajouterOperateur('-')" title="Soustraction">−</button>
+            
+            <!-- Ligne 3: 4, 5, 6, + -->
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('4')">4</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('5')">5</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('6')">6</button>
+            <button class="bouton bouton-operation" onclick="ajouterOperateur('+')" title="Addition">+</button>
+            
+            <!-- Ligne 4: 1, 2, 3, = (début) -->
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('1')">1</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('2')">2</button>
+            <button class="bouton bouton-nombre" onclick="ajouterNombre('3')">3</button>
+            <button class="bouton bouton-egal" onclick="calculer()" title="Calculer">=</button>
+            
+            <!-- Ligne 5: 0, virgule -->
+            <button class="bouton bouton-nombre bouton-zero" onclick="ajouterNombre('0')">0</button>
+            <button class="bouton bouton-nombre" onclick="ajouterPoint()" title="Virgule décimale">,</button>
+        </div>
+    </div>
+
+    <footer>
+        
+        <script src="script.js"></script>
+    </footer>
+    
+</body>
+</html>

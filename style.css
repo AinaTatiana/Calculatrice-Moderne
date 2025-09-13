@@ -1,0 +1,342 @@
+
+
+        
+       /* Variables pour thème doux moderne */
+        :root {
+            --couleur-fond: #e5e7ee;
+            --couleur-conteneur: #fefeff;
+            --couleur-surface: #f1f3f8;
+            --couleur-surface-active: #e8ebf0;
+            --couleur-texte-principal: #2d3748;
+            --couleur-texte-secondaire: #718096;
+            --couleur-texte-subtil: #a0aec0;
+            --couleur-accent-principal: #6b7280;
+            --couleur-accent-doux: #9ca3af;
+            --couleur-operation: #4a5568;
+            --couleur-egal: #374151;
+            --couleur-effacer: #9f7aea;
+            --couleur-effacer-tout: hsl(27, 84%, 57%);
+            --ombre-douce: 0 2px 8px rgba(107, 114, 128, 0.08);
+            --ombre-elevee: 0 8px 24px rgba(107, 114, 128, 0.12);
+            --ombre-interne: inset 0 1px 3px rgba(107, 114, 128, 0.05);
+            --transition-douce: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'a';
+            src: url(font/Poppins/Poppins-Light.ttf);
+        }
+        body {
+            font-family: 'a',sans-serif;
+            background: var(--couleur-fond);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--couleur-texte-principal);
+        }
+
+        .conteneur-calculatrice {
+            background: var(--couleur-conteneur);
+            border-radius: 28px;
+            box-shadow: var(--ombre-elevee);
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 380px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conteneur-calculatrice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+        }
+
+        .en-tete {
+            text-align: center;
+            margin-bottom: 28px;
+            flex-shrink: 0;
+        }
+
+        .titre-calculatrice {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--couleur-texte-principal);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .sous-titre {
+            font-size: 13px;
+            color: var(--couleur-texte-subtil);
+            font-weight: 400;
+        }
+
+        .zone-affichage {
+            background: var(--couleur-surface);
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--ombre-interne);
+            flex-shrink: 0;
+        }
+
+        .historique-operation {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--couleur-texte-subtil);
+            min-height: 18px;
+            text-align: right;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .ecran-principal {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 38px;
+            font-weight: 400;
+            color: var(--couleur-texte-principal);
+            text-align: right;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            word-break: break-all;
+        }
+
+        .grille-boutons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 14px;
+            flex-grow: 1;
+            min-height: 400px;
+        }
+
+        .bouton {
+            border: none;
+            border-radius: 18px;
+            font-size: 19px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-douce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            font-family: inherit;
+            position: relative;
+            background: var(--couleur-surface);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--ombre-douce);
+        }
+
+        .bouton:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--ombre-elevee);
+        }
+
+        .bouton:active {
+            transform: translateY(0);
+            box-shadow: var(--ombre-interne);
+        }
+
+        /* Boutons numériques */
+        .bouton-nombre {
+            background: var(--couleur-conteneur);
+            color: var(--couleur-texte-principal);
+            border: 1px solid rgba(122, 122, 122, 0.192);
+        }
+
+        .bouton-nombre:hover {
+            background: var(--couleur-surface);
+            color: var(--couleur-texte-principal);
+        }
+
+        /* Boutons d'opération */
+        .bouton-operation {
+            background: linear-gradient(135deg, var(--couleur-operation), var(--couleur-accent-principal));
+            color: var(--couleur-conteneur);
+            border: 1px solid var(--couleur-operation);
+            font-weight: 600;
+        }
+
+        .bouton-operation:hover {
+            background: linear-gradient(135deg, var(--couleur-texte-principal), var(--couleur-operation));
+        }
+
+        /* Bouton égal */
+        .bouton-egal {
+            background: linear-gradient(135deg, var(--couleur-egal), var(--couleur-texte-principal));
+            color: var(--couleur-conteneur);
+            grid-row: span 2;
+            font-size: 22px;
+            font-weight: 600;
+            border: 1px solid var(--couleur-egal);
+        }
+
+        .bouton-egal:hover {
+            background: linear-gradient(135deg, #1f2937, var(--couleur-egal));
+        }
+
+        /* Bouton effacer */
+        .bouton-effacer {
+            background: linear-gradient(135deg, var(--couleur-effacer), #a78bfa);
+            color: var(--couleur-conteneur);
+            font-weight: 600;
+            border: 1px solid var(--couleur-effacer);
+        }
+
+        .bouton-effacer:hover {
+            background: linear-gradient(135deg, #805ad5, var(--couleur-effacer));
+        }
+
+        /* Bouton effacer tout */
+        .bouton-effacer-tout {
+            background: linear-gradient(135deg, var(--couleur-effacer-tout), #f6ad55);
+            color: var(--couleur-conteneur);
+            font-weight: 600;
+            border: 1px solid var(--couleur-effacer-tout);
+        }
+
+        .bouton-effacer-tout:hover {
+            background: linear-gradient(135deg, #dd6b20, var(--couleur-effacer-tout));
+        }
+
+        /* Bouton zéro élargi */
+        .bouton-zero {
+            grid-column: span 2;
+        }
+
+        /* Animations */
+        @keyframes ondulation {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .clique {
+            animation: ondulation 0.2s ease;
+        }
+
+        @keyframes glissement-erreur {
+            0%, 20%, 50%, 80%, 100% { 
+                transform: translateX(0); 
+            }
+            10% { transform: translateX(-3px); }
+            30% { transform: translateX(3px); }
+            60% { transform: translateX(-2px); }
+            90% { transform: translateX(2px); }
+        }
+
+        .erreur {
+            animation: glissement-erreur 0.4s ease-in-out;
+            background: linear-gradient(135deg, #fed7d7, #fbb6ce) !important;
+            color: var(--couleur-texte-principal) !important;
+        }
+
+        /* Effet de pulsation subtile pour l'état actif */
+        .actif {
+            background: var(--couleur-surface-active) !important;
+            box-shadow: var(--ombre-interne) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+            
+            .conteneur-calculatrice {
+                padding: 28px 24px;
+                min-height: 550px;
+                max-width: 100%;
+                border-radius: 24px;
+            }
+            
+            .grille-boutons {
+                gap: 12px;
+                min-height: 360px;
+            }
+            
+            .bouton {
+                font-size: 17px;
+                border-radius: 16px;
+            }
+            
+            .ecran-principal {
+                font-size: 34px;
+            }
+            
+            .zone-affichage {
+                padding: 24px 20px;
+                margin-bottom: 24px;
+                border-radius: 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .conteneur-calculatrice {
+                padding: 24px 20px;
+                min-height: 520px;
+            }
+            
+            .grille-boutons {
+                gap: 10px;
+                min-height: 340px;
+            }
+            
+            .bouton {
+                font-size: 16px;
+                border-radius: 14px;
+            }
+            
+            .ecran-principal {
+                font-size: 30px;
+            }
+            
+            .titre-calculatrice {
+                font-size: 20px;
+            }
+            
+            .zone-affichage {
+                padding: 20px 18px;
+            }
+        }
+
+        /* Effet de focus pour l'accessibilité */
+        .bouton:focus-visible {
+            outline: 2px solid var(--couleur-accent-doux);
+            outline-offset: 2px;
+        }
+
+        /* Animation d'entrée */
+        @keyframes apparition-douce {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .conteneur-calculatrice {
+            animation: apparition-douce 0.5s ease-out;
+        }
